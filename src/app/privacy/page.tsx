@@ -3,7 +3,7 @@ export const metadata = {
   ...publicMetadata("/privacy"),
 
   title: "개인정보처리방침",
-  description: "수프연구소의 기기 내 저장 정보, AI 판정 시 전송 항목과 삭제 방법입니다.",
+  description: "수프연구소의 기기 내 저장 정보, AI 판정 시 전송 항목, 방문 통계와 기록 삭제 방법입니다.",
 };
 
 export default function Privacy() {
@@ -11,7 +11,7 @@ export default function Privacy() {
     <article className="prose-page">
       <header>
         <h1>개인정보처리방침</h1>
-        <p>수프연구소 로컬 테스트 버전 · 2027년 1월 1일</p>
+        <p>수프연구소 테스트 버전 · 2027년 1월 2일</p>
       </header>
       <section>
         <h2>기기에 남는 정보</h2>
@@ -40,9 +40,22 @@ export default function Privacy() {
         </p>
       </section>
       <section>
+        <h2>방문 통계</h2>
+        <p>
+          운영 사이트에서는 방문자 수와 페이지 조회수를 파악하기 위해 Vercel Web Analytics를 사용합니다.
+          Vercel은 방문 시각, 페이지 경로, 유입 경로, 대략적인 접속 지역, 기기와 브라우저 정보를 처리합니다.
+        </p>
+        <p>
+          방문 페이지 주소에서 쿼리 문자열과 해시를 제거하고, 직접 만든 문제는 고유 번호를 제외한 하나의
+          경로로 집계합니다. 질문, 정답, 점수는 방문 통계로 보내지 않습니다. 자세한 내용은{" "}
+          <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel의 방문 통계 데이터 처리 안내</a>에서
+          확인할 수 있습니다.
+        </p>
+      </section>
+      <section>
         <h2>광고와 공유</h2>
         <p>
-          테스트 버전에는 실제 광고나 방문 분석 스크립트가 포함되지 않습니다. 결과 복사 버튼을 누르면 제목과
+          테스트 버전에는 실제 광고가 포함되지 않습니다. 결과 복사 버튼을 누르면 제목과
           플레이 성적이 기기의 클립보드에 복사되며, 기본 문제에는 문제 링크도 포함됩니다. 외부로 자동 게시되지
           않습니다.
         </p>

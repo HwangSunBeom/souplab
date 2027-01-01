@@ -45,6 +45,14 @@ git status --short
 
 배포 주소에서 `/play/glass`를 열어 **모의 사회자** 표시를 확인하고 “딸꾹질을 했나요?”를 입력합니다. “예”가 나오고 새로고침 후에도 질문이 남으면 게임과 저장 기능이 동작합니다. Preview의 `/robots.txt`에는 `Disallow: /`가 표시되고 `/sitemap.xml`은 비어 있어야 합니다.
 
+### 방문 통계 켜기
+
+1. [Vercel Web Analytics](https://vercel.com/d?title=Open+Web+Analytics&to=%2F%5Bteam%5D%2F%5Bproject%5D%2Fanalytics)에서 `souplab` 프로젝트를 선택하고 **Enable**을 누릅니다. 이미 활성화되어 있다면 다음 단계로 넘어갑니다.
+2. Analytics 코드가 포함된 버전을 **Production**에 배포합니다. 활성화 전에 배포했다면 다시 배포하세요. 별도의 분석 키나 사용자 지정 도메인은 필요하지 않습니다.
+3. 운영 사이트에서 홈과 문제 페이지를 차례로 방문한 뒤 **Analytics**에서 방문자 수와 페이지 조회수를 확인합니다. 집계가 보이지 않으면 브라우저 개발자 도구의 Network 탭에서 `/view`로 끝나는 요청이 성공하는지 확인하세요. [Vercel 설정 안내](https://vercel.com/docs/analytics/quickstart)
+
+`VERCEL_ENV=production`에서만 분석 스크립트를 불러옵니다. 방문 URL에서 쿼리 문자열과 해시를 제거하고, 직접 만든 문제 경로는 모두 `/play/local`로 집계합니다. 질문, 정답, 점수에 대한 별도 이벤트는 전송하지 않습니다. [URL 필터링 안내](https://vercel.com/docs/analytics/redacting-sensitive-data)
+
 ## 2. 서브도메인 연결
 
 1. [Vercel 대시보드](https://vercel.com/dashboard)에서 **수프연구소 프로젝트 → Settings → Domains → Add Existing**을 선택합니다.

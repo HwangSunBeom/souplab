@@ -1,5 +1,6 @@
 import { resolveSite } from "@/lib/site";
 import InstallLink from "@/components/InstallLink";
+import WebAnalytics from "@/components/WebAnalytics";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </nav>
           </div>
         </footer>
+        {process.env.VERCEL_ENV === "production" && <WebAnalytics />}
       </body>
     </html>
   );
