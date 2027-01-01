@@ -16,11 +16,11 @@
 | 변수 | 심사 단계 | 광고를 게재할 때 |
 | --- | --- | --- |
 | `SITE_URL` | `https://souplab.beom.world` | 유지 |
-| `ADSENSE_PUBLISHER_ID` | 본인 계정의 `pub-`와 숫자 16자리 | 유지 |
+| `ADSENSE_PUBLISHER_ID` | `pub-3804531540594594` | 유지 |
 | `ADSENSE_HOME_SLOT` | 비워 두기 | 광고 코드의 `data-ad-slot` 숫자 |
 | `ADSENSE_ENABLED` | `false` | `true` |
 
-게시자 ID는 `ca-pub-` 형식으로 넣어도 됩니다. 앱은 Vercel Production에서만 HTML의 `google-adsense-account` 메타 태그와 [수프연구소의 ads.txt](https://souplab.beom.world/ads.txt)를 생성합니다. 게시자 ID가 없으면 메타 태그를 생략하고 `/ads.txt`에 404를 반환합니다. 이 값들은 공개 식별자입니다. Google 로그인 정보나 계좌 정보를 환경 변수에 넣지 마세요.
+[수프연구소의 ads.txt](https://souplab.beom.world/ads.txt)는 [public/ads.txt](../public/ads.txt) 파일을 그대로 제공합니다. 환경 변수나 광고 게재 여부와 관계없이 공개됩니다. HTML의 `google-adsense-account` 메타 태그는 Vercel Production에 게시자 ID를 설정하면 생성됩니다. 게시자 계정을 바꿀 때는 파일과 환경 변수를 함께 수정하세요. Google 로그인 정보나 계좌 정보를 환경 변수에 넣지 마세요.
 
 ### 루트의 ads.txt 연결
 

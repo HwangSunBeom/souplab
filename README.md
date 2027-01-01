@@ -95,7 +95,7 @@ npm start
 | `src/app/api/ask/route.ts`, `src/lib/judge.ts` | 요청 검증, 프롬프트, 모의 판정, 점수 검증 |
 | `src/app/submit/page.tsx`, `src/components/PuzzleForm.tsx` | 문제 작성과 저장 |
 | `src/app/manifest.ts`, `public/sw.js`, `src/components/InstallLink.tsx` | 설치, 오프라인 안내 |
-| `src/lib/adsense.ts`, `src/app/ads.txt/route.ts`, `src/components/AdSlot.tsx` | AdSense 인증, 판매자 정보와 홈 하단의 광고 한 자리 |
+| `src/lib/adsense.ts`, `public/ads.txt`, `src/components/AdSlot.tsx` | AdSense 인증, 판매자 정보와 홈 하단의 광고 한 자리 |
 | `src/app/{about,privacy,terms}`, `robots.ts`, `sitemap.ts` | 안내 문서와 검색 색인 설정 |
 
 삽화는 내장 이미지 생성 도구로 제작했습니다. [원본 프롬프트](docs/art-prompts.json)의 각 키에 대응하는 배너와 카드용 WebP는 [public/art](public/art)에 있습니다. 앱 아이콘 원본은 [mark.svg](public/mark.svg)입니다.
