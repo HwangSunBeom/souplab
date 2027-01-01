@@ -4,6 +4,8 @@ AI 사회자와 함께 숨겨진 진실을 찾아가는 한국어 바다거북�
 
 [Vercel 배포와 souplab.beom.world 연결 안내](docs/vercel.md)에서 프로젝트 설정, [Web Analytics 활성화](docs/vercel.md#방문-통계-켜기), DNS 연결, 배포 후 확인 순서를 볼 수 있습니다.
 
+[Google AdSense 설정 안내](docs/adsense.md)에서 사이트 심사, 루트 도메인의 `ads.txt`, 광고 게재와 지급 준비를 확인하세요. 광고는 기본적으로 꺼져 있습니다.
+
 ## 1. 로컬에서 시작하기
 
 `package.json`이 있는 저장소 루트에서 실행하세요. `.nvmrc`와 Vercel은 Node.js 22.x를 사용합니다. 개발 도구 호환성을 위해 22.13 이상을 권장합니다.
@@ -93,7 +95,7 @@ npm start
 | `src/app/api/ask/route.ts`, `src/lib/judge.ts` | 요청 검증, 프롬프트, 모의 판정, 점수 검증 |
 | `src/app/submit/page.tsx`, `src/components/PuzzleForm.tsx` | 문제 작성과 저장 |
 | `src/app/manifest.ts`, `public/sw.js`, `src/components/InstallLink.tsx` | 설치, 오프라인 안내 |
-| `src/components/AdSlot.tsx` | 메인 목록 중간과 결과 아래의 개발용 광고 자리 |
+| `src/lib/adsense.ts`, `src/app/ads.txt/route.ts`, `src/components/AdSlot.tsx` | AdSense 인증, 판매자 정보와 홈 하단의 광고 한 자리 |
 | `src/app/{about,privacy,terms}`, `robots.ts`, `sitemap.ts` | 안내 문서와 검색 색인 설정 |
 
 삽화는 내장 이미지 생성 도구로 제작했습니다. [원본 프롬프트](docs/art-prompts.json)의 각 키에 대응하는 배너와 카드용 WebP는 [public/art](public/art)에 있습니다. 앱 아이콘 원본은 [mark.svg](public/mark.svg)입니다.
@@ -111,5 +113,5 @@ npm audit
 
 - 기본 문제의 정답과 판정 기준은 `src/data/puzzles.ts`에 있습니다. GitHub에 올리기 전에 저장소의 공개 범위를 확인하세요. [배포 안내](docs/vercel.md)에 첫 배포와 도메인 연결 순서가 있습니다.
 - 외부 공개 전 AI API에 요청량 제한, 사용자별 비용 한도와 모니터링을 적용하세요. 실제 키로 질문, 오답, 정답을 점검하고 모바일 및 데스크톱 설치를 실기기로 확인하세요.
-- 문제 카드의 평균 질문 횟수와 해결자 수는 예시 데이터입니다. 운영 사이트의 방문자 수와 페이지 조회수는 Vercel Web Analytics에서 확인합니다. 개인정보처리방침과 이용약관은 테스트용 초안입니다. 실제 운영 주체, 연락처, 처리 업체, 보관 및 삭제 기준에 맞춰 검토하세요. 실제 AdSense 광고 스크립트는 포함하지 않았습니다.
+- 문제 카드의 평균 질문 횟수와 해결자 수는 예시 데이터입니다. 운영 사이트의 방문자 수와 페이지 조회수는 Vercel Web Analytics에서 확인합니다. 개인정보처리방침과 이용약관은 테스트용 초안입니다. 실제 운영 주체, 연락처, 처리 업체, 보관 및 삭제 기준에 맞춰 검토하세요.
 - Supabase를 연결할 때는 `catalog.list/get`에 공개 필드만 남기고 정답 조회는 서버의 `forJudge`로 분리하세요. 개인별 문제와 플레이 기록은 사용자 인증 및 행 단위 접근 제어를 적용한 뒤 `library` 호출부를 비동기로 전환하세요.

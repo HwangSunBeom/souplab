@@ -3,7 +3,7 @@ export const metadata = {
   ...publicMetadata("/privacy"),
 
   title: "개인정보처리방침",
-  description: "수프연구소의 기기 내 저장 정보, AI 판정 시 전송 항목, 방문 통계와 기록 삭제 방법입니다.",
+  description: "수프연구소의 기기 내 저장 정보, AI 판정 시 전송 항목, 방문 통계, 광고 쿠키와 기록 삭제 방법입니다.",
 };
 
 export default function Privacy() {
@@ -53,11 +53,25 @@ export default function Privacy() {
         </p>
       </section>
       <section>
-        <h2>광고와 공유</h2>
+        <h2>광고와 쿠키</h2>
         <p>
-          테스트 버전에는 실제 광고가 포함되지 않습니다. 결과 복사 버튼을 누르면 제목과
-          플레이 성적이 기기의 클립보드에 복사되며, 기본 문제에는 문제 링크도 포함됩니다. 외부로 자동 게시되지
-          않습니다.
+          홈에 Google AdSense 광고가 표시되는 경우 Google과 제휴 광고 사업자는 광고 게재와 효과 측정,
+          부정 사용 방지를 위해 브라우저에 쿠키를 저장하거나 읽고 웹 비콘, IP 주소, 기기 정보와 방문
+          페이지 주소를 이용할 수 있습니다. 광고 설정과 동의 여부에 따라 이 사이트와 다른 사이트의 방문
+          기록을 바탕으로 맞춤 광고가 표시될 수 있습니다.
+        </p>
+        <p>
+          <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 데이터 이용 방식</a>을
+          확인하고 <a href="https://myadcenter.google.com/">내 광고 센터</a>에서 맞춤 광고를 끌 수 있습니다.
+          다른 참여 광고 사업자의 설정은 <a href="https://optout.aboutads.info/">AdChoices</a>에서
+          관리할 수 있습니다. 브라우저 설정에서도 쿠키를 제한하거나 삭제할 수 있습니다.
+        </p>
+      </section>
+      <section>
+        <h2>결과 공유</h2>
+        <p>
+          결과 복사 버튼을 누르면 제목과 플레이 성적이 기기의 클립보드에 복사되며, 기본 문제에는 문제 링크도
+          포함됩니다. 외부로 자동 게시되지 않습니다.
         </p>
       </section>
     </article>

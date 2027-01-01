@@ -95,6 +95,9 @@
   }
 }
 @layer components {
+  .home-ad:has(ins[data-ad-status="unfilled"]) {
+    display: none;
+  }
   .wrap {
     width: min(1120px, 100% - 72px);
     @apply mx-auto;

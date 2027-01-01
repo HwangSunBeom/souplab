@@ -11,7 +11,7 @@ export default function Terms() {
     <article className="prose-page">
       <header>
         <h1>이용약관</h1>
-        <p>수프연구소 로컬 테스트 버전 · 2027년 1월 1일</p>
+        <p>수프연구소 테스트 버전 · 2027년 1월 2일</p>
       </header>
       <section>
         <h2>게임 이용</h2>

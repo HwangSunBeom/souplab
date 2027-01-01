@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { categories, levels, solution, type Puzzle, type Session } from "@/lib/game";
 import { library, publicPuzzle } from "@/lib/repository";
 import PuzzleCard from "./PuzzleCard";
-import AdSlot from "./AdSlot";
 import Link from "next/link";
 
 const tabs = ["추리 중", "해결 완료", "북마크", "내가 낸 문제"];
@@ -199,13 +198,7 @@ export default function PuzzleShelf({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {filtered.slice(0, 3).map(card)}
-          {!personal && filtered.length > 3 && process.env.NODE_ENV === "development" && (
-            <div className="col-span-full">
-              <AdSlot />
-            </div>
-          )}
-          {filtered.slice(3).map(card)}
+          {filtered.map(card)}
         </div>
       )}
     </section>

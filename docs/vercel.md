@@ -55,6 +55,8 @@ git status --short
 
 ## 2. 서브도메인 연결
 
+AdSense를 사용할 경우 [사이트 인증과 루트 도메인의 ads.txt 설정](adsense.md)도 확인하세요. 광고 없이 사이트를 먼저 배포할 수 있습니다.
+
 1. [Vercel 대시보드](https://vercel.com/dashboard)에서 **수프연구소 프로젝트 → Settings → Domains → Add Existing**을 선택합니다.
 2. 도메인 칸에는 프로토콜 없이 **`souplab.beom.world`** 를 입력하고 **Production**에 연결합니다. 루트 도메인으로 리디렉션하지 않습니다.
 3. 도메인 상태를 확인합니다. Vercel에서 구입한 도메인이 기본 네임서버를 그대로 사용 중이라면 [Vercel이 DNS를 관리](https://vercel.com/docs/domains/working-with-domains)합니다. 정상 연결되면 수동 DNS 작업은 끝입니다.
