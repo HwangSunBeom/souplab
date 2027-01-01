@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.DS_Store
+
+# Local credentials and deployment settings
+.env*
+!.env.example
+*.pem
+*.key

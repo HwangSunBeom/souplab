@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --canvas: #101113;
+  --panel: #1a1b1f;
+  --raised: #24262b;
+  --ink: #f5f5f6;
+  --muted: #b9bac2;
+  --soft: #989ba6;
+  --line: #303136;
+  --accent: #ffc05c;
+  --tint: #352b1e;
+  --good: #74dfbc;
+  --bad: #ffa295;
+}
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --canvas: #f6f3eb;
+  --panel: #fffdf7;
+  --raised: #ede9de;
+  --ink: #252321;
+  --muted: #55524f;
+  --soft: #6f6b66;
+  --line: #dbd6cc;
+  --accent: #915006;
+  --tint: #fbecd4;
+  --good: #117255;
+  --bad: #b52a26;
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR",
+      "Malgun Gothic", sans-serif;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background-color: #ffc05c55;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    letter-spacing: inherit;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--soft);
+  }
+  option {
+    color: var(--ink);
+    background: var(--panel);
+  }
+  textarea {
+    resize: vertical;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation: none !important;
+    }
+  }
+}
+@layer components {
+  .wrap {
+    width: min(1120px, 100% - 72px);
+    @apply mx-auto;
+  }
+  .page {
+    @apply mx-auto w-full max-w-3xl px-5 pt-7 md:px-8 md:pt-11;
+  }
+  .primary,
+  .secondary,
+  .circle {
+    @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] text-sm font-semibold transition-colors;
+  }
+  .primary {
+    @apply min-h-11 bg-gold px-5 text-[#211805] enabled:hover:bg-[#ffd188];
+  }
+  a.primary:hover {
+    background: #ffd188;
+  }
+  .secondary {
+    @apply min-h-10 border bg-panel px-4 hover:bg-raised;
+  }
+  .circle {
+    @apply h-10 w-10 rounded-full text-muted hover:bg-raised hover:text-ink;
+  }
+  .surface {
+    @apply rounded-2xl border bg-panel;
+  }
+  .field {
+    @apply mt-2 block w-full rounded-[10px] border bg-canvas px-3.5 py-3 text-base font-normal leading-relaxed text-ink focus:border-accent focus:outline-none;
+  }
+  .chip {
+    @apply inline-flex h-9 items-center justify-center rounded-full border px-4 text-sm font-medium text-muted transition-colors hover:border-soft hover:text-ink;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-gold bg-gold font-bold text-[#231b0e];
+  }
+  .banner {
+    background: linear-gradient(
+        90deg,
+        #13171b 0%,
+        #13171bf7 20%,
+        #13171bcc 33%,
+        #13171b55 47%,
+        transparent 59%
+      ),
+      linear-gradient(0deg, #07070966, transparent 35%);
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-[3px] text-xs font-bold;
+  }
+  .badge[data-level="입문"] {
+    color: #7de4bb;
+    background: #153930;
+  }
+  .badge[data-level="중급"] {
+    color: #ffca75;
+    background: #49351a;
+  }
+  .badge[data-level="심화"] {
+    color: #ff9e97;
+    background: #47282a;
+  }
+  .prose-page {
+    @apply page space-y-8 text-[15px] leading-[1.9] text-muted;
+  }
+  .prose-page h1 {
+    @apply mb-3 text-3xl font-bold tracking-tight text-ink;
+  }
+  .prose-page h2 {
+    @apply mb-2 text-lg font-bold text-ink;
+  }
+  .prose-page p + p {
+    @apply mt-3;
+  }
+  .prose-page a:not(.primary) {
+    @apply font-semibold text-accent underline underline-offset-4;
+  }
+  @media (max-width: 767px) {
+    .wrap {
+      width: calc(100% - 36px);
+    }
+    .banner {
+      background: linear-gradient(0deg, #0b1016 2%, #0b1016eb 31%, #0b10167d 59%, transparent 87%);
+    }
+  }
+}
